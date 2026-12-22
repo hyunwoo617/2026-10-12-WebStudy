@@ -1,0 +1,65 @@
+<!-- 
+    구조 선택자 
+      *first-child :  전체 태그중 첫번째 태그 / 종류 무관
+      *last-child  :  전체 태그중 마지막 태그 / 종류 무관
+      ***nth-child(n) 전체 태그중 n번째 해당 태그 / 종류 무관
+      last-of-type : 같은 태그 중 마지막 태그 / 종류별 계산 
+      first-of-type : 같은 태그 중 첫번째 태그 / 종류별 계산
+      nth-of-type(n) : 같은 태그 중 n번째 태그 / 종류별 계산
+    문자 선택자 
+      ***::after
+      ***::before 
+      ::first-letter
+      ::first-line
+      ::selection
+    링크 선택자 
+      *:link 
+      *:visited
+    부정 선택자 
+      :not()
+    -----------------
+    ***기본 선택자 : * , 태그 , id , class
+    ***속성 선택자 : 태그[속성=값] 태그[속성*=값] 태그[속성^=값] 태그[속성$=값] 
+    ***후손 선택자 : 태그 태그 
+    ***자손 선택자 : 태그 > 태그 
+    반응 선택자 : ***:hover , :active 
+    상태 선택자 : :enabled , :disabled , ***:checked , :selected
+    
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+/*
+   메뉴 => 맨앞 , 맨뒤 => 타원형 
+*/
+li:first-child {
+	color:red;
+	background:#ffecec;
+	font-weight: bold;
+}
+li:last-child {
+	color:green;
+	font-weight: bold;
+	background: #333;
+}
+</style>
+</head>
+<body>
+  <h1> first-child / last-child</h1>
+  <ul>
+    <li>Java</li>
+    <li>Oracle</li>
+    <li>HTML/CSS</li>
+    <li>JavaScript</li>
+    <li>JSP</li>
+    <li>JavaScript 라이브러리:Jquery(3,4),Vue3(Pinia),React(NextJS)</li>
+    <li>JSP 라이브러리: SpringBoot , Spring AI , Spring Security , Kafka</li>
+    <li>TypeScript , NodeJS</li>
+    <li>AWS : Ubuntu26,Git Action , Git Branch,Docker , Docker-Compose,
+        Jenkins , 쿠바네티스 , 무중단 (ngiex,ngrok, self-runner)</li>
+  </ul>
+</body>
+</html>

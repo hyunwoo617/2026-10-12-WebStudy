@@ -1,0 +1,70 @@
+<!-- 
+      반응 선택자 
+      :active 
+       = 마우스 버튼을 누르고 있는 동안 적용 
+       = 버튼 클릭 효과 
+       = 눌리는 느낌 표현 
+      :hover 
+       = 마우스를 태그 위에 올렸을때 적용 
+       = 버튼 , 메뉴 , 이미지 카드등에 적용 
+       = 배경색 , 크기 , 그림자 등을 변경 
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+img {
+  width: 170px;
+  height: 150px;
+  border-radius: 10px;
+}
+img:hover {
+  opacity: 0.3; /* 0.0 ~ 1.0 */
+  border: 3px solid green;
+}
+/* 메뉴 */
+.btn:active{
+  background: #1e40af;
+  /*transform:scale(0.95);*/
+}
+/*   후손 태그 (공백)/ 자손 태그 (>): 소속 */
+nav a{
+  display: inline-block;
+  padding: 15px 20px; 
+  /* 시계방향  top right bottom left 
+     padding: 15px 20px 15px 20px
+     padding: 10px 
+              10 10 10 10
+              10px 20px 30px 20px 
+  */
+  color:#334155; /* 1. 일반 색상 red,black ... 2. reg(255,255,255) , 16진법 */
+  /* 라인선 지우기 */
+  text-decoration: none;
+}
+nav a:active{
+  background: #dbeafe;
+  color: #2563eb;
+  
+}
+</style>
+</head>
+<body>
+  <h1>:hover (mouseover) 비슷한 역할</h1>
+  <img src="../images/r1.jpg">
+  <img src="../images/r2.jpg">
+  <img src="../images/r3.jpg">
+  <img src="../images/r5.jpg">
+  <img src="../images/r6.jpg">
+  <img src="../images/r7.jpg">
+  <h1>태그(ID,CLASS):active 누르고 있는 동안 적용</h1>
+  <button class="btn">확인</button>
+  <h1>:active = 메뉴 사용</h1>
+  <nav><!-- 메뉴 태그 -->
+   <a href="#">Home</a><!--  <a> 인라인 속성 -->
+   <a href="#">커뮤니티</a>
+   <a href="#">About</a>
+  </nav>
+</body>
+</html>

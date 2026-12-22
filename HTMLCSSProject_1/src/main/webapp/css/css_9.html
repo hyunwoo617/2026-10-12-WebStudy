@@ -1,0 +1,65 @@
+<!-- 
+   사용처 : first-child , last-child
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+.menu {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+} 
+.menu li{
+  padding: 15px 25px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.menu li:first-child{
+  background: #16a34a;
+  border-radius: 15px 0 0 15px
+}
+.menu li:last-child{
+   background: #16a34a;
+   border-radius: 0 15px 15px 0;
+}
+.menu li:nth-child(2){
+  background: #0891b2;
+}
+.menu li:nth-child(3){
+  background: #16a34a;
+}
+.menu li:nth-child(4){
+  background: #ea580c;
+}
+.menu li:nth-child(5){
+  background: #9333ea;
+}
+.menu li:nth-child(6){
+  background: #0891b2;
+}
+.menu li:hover{
+  background: #222;
+  color: yellow;
+  font-size: 18px;
+  transform:translateY(-5px);
+}
+</style>
+</head>
+<body>
+  <h1>first-child , last-child : 메뉴</h1>
+  <ul class="menu">
+   <li>Home</li>
+   <li>회원가입</li>
+   <li>맛집</li>
+   <li>여행</li>
+   <li>레시피</li>
+   <li>캠핑예약</li>
+   <li>LMS</li>
+  </ul>
+</body>
+</html>

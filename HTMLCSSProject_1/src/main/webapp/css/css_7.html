@@ -1,0 +1,71 @@
+<!-- 
+     상태 선택자 
+     :checked 
+      = 라디오 버튼 / 체크박스가 선택이 된 경우 적용 
+      = 약관 동의 , 상품 옵션 , 설문등에 사용 
+      = 체크 상태에 따라 다른 디자인 표현이 가능 
+     :enabled : 활성화 
+      = 사용 가능한 입력 창 선택 
+      = disabled가 없는 입력 요소에 적용 
+      = 회원 가입 , 검색 , 게시판 입력폼 
+     :disabled : 비활성화 
+     :focus
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+input[type="checkbox"]:checked + span{
+  color:#2563eb;
+  font-weight: bold;
+}
+input[type="checkbox"]:checked {
+	accent-color:#2563eb;
+}
+input[type="radio"]:checked{
+   accent-color:#2563eb;
+}
+input[type="radio"]:checked + span{
+   color:#2563eb;
+   font-weight: bold;
+}
+button:enabled{
+  background: rgb(89, 69, 205);
+  color: white;
+  cursor: pointer;
+}
+button:enabled:hover{
+   background: #1d4ed8;
+}
+botton:disabled{
+  background: #cbd5e1;
+  color:#64748b;
+}
+</style>
+</head>
+<body>
+  <!-- 
+     :checked : 마이페이지 / 관리자 페이지 => 전체 삭제 , 선택부분 
+   -->
+  <h1>:checked (checkbox)사용법</h1>
+  <label>
+    <input type="checkbox">
+    개인 정보 수집에 동의합니다
+    <span>동의가 필요합니다</span>
+  </label>
+  <h1>:checked (radio) 사용법 : radio는 한개만 선택 = 그룹 (name이 동일)</h1>
+  <label>
+    <input type=radio name="course">
+    <span>Back-End</span> 
+  </label>
+  <label>
+    <input type=radio name="course">
+    <span>Front-End</span> 
+  </label>
+  <h1>:enabled / :disabled 활성화 , 비활성화</h1>
+  <button>회원가입</button>
+  <button disabled>가입완료</button>
+</body>
+</html>

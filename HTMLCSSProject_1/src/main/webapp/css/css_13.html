@@ -1,0 +1,32 @@
+<!-- 
+   ::selection => 드래그 
+   :not() => 제외 
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+li:not(:nth-child(odd)){
+  color:red;
+}
+.a::selection{
+  background: blue;
+  color:white;
+}
+</style>
+</head>
+<body>
+  <h1>:not = 제외</h1>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>HTML+CSS</li>
+  </ul>
+  <h1>::selection = 드래그</h1>
+  <p class="a">
+    HTML , CSS 화면 UI
+  </p>
+</body>
+</html>

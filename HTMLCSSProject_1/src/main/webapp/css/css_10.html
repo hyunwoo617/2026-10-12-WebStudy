@@ -1,0 +1,89 @@
+<!-- 
+     구조 선택자 
+     :nth-child(1) => first-child 
+     :nth-child(2) => 두번째 
+     :nth-child(odd) => 1 3 5 7... 홀수 
+     :nth-child(even) => 2 4 6 ... 짝수
+     :nth-child(3n) => 3 6 9 12...
+     ----------------------------------- n=1
+     ----------------------------------- n=0 자동 계산 
+     :nth-child(3n+1) => 1 4 7 ...
+     :nth-child(3n+2) => 2 5 8 ...
+     :nth-child(4n+2) => 2 6 10 14...
+     -------------------
+       1    2    3    4
+     -------------------
+       5    6    7    8
+     -------------------
+       9   10   11   12
+     -------------------
+     
+     an+b => n은 0번부터 a:증가 간격 b=시작위치 
+     => 한줄씩 색상 변경 => 게시판 
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+/*li:nth-child(2){
+  color:red;
+}*/
+/* 홀수 */
+li:nth-child(odd){
+  color:cyan;
+}
+/* 짝수 */
+li:nth-child(even){
+  color:yellow;
+}
+.course p{
+  padding: 15px;
+  margin: 5px;
+}
+.course p:first-child {
+	background: #dbeafe;
+}
+.course p:last-child {
+	background: #dcfce7;
+}
+.course p:nth-child(odd) {
+	border-left:5px solid #2563ed;
+}
+.course p:nth-child(3) {
+    color:red;
+	font-weight: blod;
+}
+.course p:nth-child(3n) {
+	text-decoration: underline;
+}
+</style>
+</head>
+<body>
+  <h1>nth-child(n) : n번째 선택 (1번부터 시작)</h1>
+  <ul>
+    <li>Java</li>
+    <li>Oracle</li>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+  <h1>nth-child(2n+1) 수열 사용 (0부터 시작)</h1>
+  <div class="course">
+    <p>Java</p>
+    <p>Oracle</p>
+    <p>HTML/CSS</p>
+    <p>JavaScript/Jquery</p>
+    <p>Vue3/Pinia</p>
+    <p>JSP/MVC</p>
+    <p>SpringBoot</p>
+    <p>SpringSecurity+JWT</p>
+    <p>WebSocket/Kafka</p>
+    <p>SpringAI</p>
+    <p>React/TanStack-Query/TypeScript/NodeJS</p>
+    <p>AWS / Git Action / Git Branch</p>
+    <p>CI/CD Docker , Docker-Compose , Jenkins , 쿠바네티스</p>
+  </div>
+</body>
+</html>
