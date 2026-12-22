@@ -1,0 +1,81 @@
+<!-- 
+	rowspan / colspan
+	
+	---
+	---
+	---
+	---
+	---
+	<thead> <tbody>=> 이 2개를 많이 쓴다       <tfoot>:요약 할 때 사용
+	--------------- Vue / React 에서는 미사용시 CSS 적용이 안됨
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+  <h3>colspan 처리 (가로 통합)</h3>
+  <table border=1 bordercolor=black>
+    <thead> <!-- 한번만 실행 : 제목줄 -->
+      <tr>
+        <th>이름</th>
+        <th>주소</th>
+        <th>전화</th>
+      </tr>
+    </thead>
+    <tbody> <!-- 실제 데이터를 출력 -->
+      <tr>
+        <td>홍길동</td>
+        <td>서울</td>
+        <td>010-1111-1111</td>
+      </tr>
+      <tr>
+        <td>홍길동</td>
+        <td>서울</td>
+        <td>010-1111-1111</td>
+      </tr>
+      <tr>
+        <td>홍길동</td>
+        <td>서울</td>
+        <td>010-1111-1111</td>
+      </tr>
+    </tbody>
+    <tfoot> <!-- 요약, 통계 : 거의 사용빈도가 없다 (생략) -->
+      <tr>
+        <td align="right" colspan="3"> <!-- align(수평정렬): left(default),right,center 
+                               valign(수직정렬): top,middle,bottom -->
+          <a href="#">홈으로</a>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+  <h3>rowspan : 세로 병합</h3>
+  <table border=1 bordercolor=black>
+    <thead>
+      <tr>
+        <th>요일</th>
+        <th>시간</th>
+        <th>과목</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2">월요일</td>
+        <td>09:00</td>
+        <td>HTML</td>
+      </tr>
+      <tr>
+        <td>13:00</td>
+        <td>CSS</td>
+      </tr>
+      <tr>
+        <td>화요일</td>
+        <td>09:00</td>
+        <td>JavaScript</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

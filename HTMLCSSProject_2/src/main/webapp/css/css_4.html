@@ -1,0 +1,71 @@
+<!-- border : 두께 , 라인선 색상
+     border-radius : 타원형
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+* {
+  margin: 0px;
+  padding: 0px; /* 여백없이 출력 */
+}
+img {
+  width: 130px;
+  height: 200px;
+}
+.container {
+  width: 1200px;
+  height: 500px;
+  margin: 0px auto;
+}
+.row {
+  width: 1000px;
+  margin: 0px auto;
+}
+img:nth-child(1) {
+  border: 2px solid green;
+}
+img:nth-child(2) {
+  border: 2px dotted green;
+}
+img:nth-child(3) {
+  border: 2px dashed green;
+}
+img:nth-child(4) {
+  border: 2px double green;
+}
+img:nth-child(5) {
+  border: 2px inset green;
+}
+img:nth-child(6) {
+  border: 2px outset green;
+}
+img:nth-child(7) {
+  border: 2px groove green;
+}
+.circle {
+  width: 300px;
+  height: 300px;
+  background: blue;
+  border: 3px solid red;
+  border-radius: 50px 40px 20px 10px; /* top right bottom left */
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+      <img src="../images/r1.jpg">
+      <img src="../images/r2.jpg">
+      <img src="../images/r3.jpg">
+      <img src="../images/r4.jpg">
+      <img src="../images/r5.jpg">
+      <img src="../images/r6.jpg">
+      <img src="../images/r7.jpg">
+    </div>
+    <div class="row circle">	</div>
+  </div>
+</body>
+</html>

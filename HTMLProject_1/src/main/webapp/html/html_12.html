@@ -1,0 +1,114 @@
+<!-- 
+    79page 목록 
+    목록 출력 : block 속성 
+    <ul> : unorder list : 순서없는 출력 
+      <ul>
+       |
+      <li> : 목록 출력  => 메뉴제작 
+      
+      사용법 
+        <ul>
+          <li>홍길동</li>
+          <li>박문수</li>
+          <li>이순신</li>
+          <li>심청이</li>
+          <li>강감찬</li>
+        </ul>
+     <ol> : orderlist : 순서있는 출력 
+      <ol>
+       |
+      <li> => 온라인 시험 
+      사용법 
+        <ol>
+          <li>홍길동</li>
+          <li>박문수</li>
+          <li>이순신</li>
+          <li>심청이</li>
+          <li>강감찬</li>
+        </ol>
+        
+     <dl> : datalist : 목록 => 제목 / 내용 
+       |
+    ---------
+    |       |
+   <dt>    <dd>  => 상세보기 
+       
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+     <h1>&lt;ul&gt;</h1>
+       <ul>
+          <li>홍길동</li>
+          <li>박문수</li>
+          <li>이순신</li>
+          <li>심청이</li>
+          <li>강감찬</li>
+        </ul>
+     <h1>&lt;ol&gt;</h1>
+       <ol>
+          <li>홍길동</li>
+          <li>박문수</li>
+          <li>이순신</li>
+          <li>심청이</li>
+          <li>강감찬</li>
+        </ol>
+        
+     <h1>&lt;ul+ol&gt;</h1>
+     <ul>
+       <li>
+         데이터 처리는 누가 하나요?
+         <ol>
+          <li>자바</li>
+          <li>HTML</li>
+          <li>오라클</li>
+          <li>Spring</li>
+         </ol>
+       </li>
+     </ul>
+     <!-- 
+          let a:number
+          let a=10;
+          ..
+          ..
+          ..
+          ..
+          ..
+          a="Hello"
+          ..
+          ..
+          ..
+          ..
+          ..
+          a=[]
+          ..
+          ..
+          a={} 객체 
+      -->
+     <h1>&lt;dl&gt;</h1>
+     <dl>
+       <dt>자바</dt>
+       <dd>데이터 관리(오라클 / 브라우저 연동)</dd>
+       <dt>오라클</dt>
+       <dd>사이트에 필요한 데이터 저장(공유 데이터)</dd>
+       <dt>HTML/CSS/JavaScript</dt>
+       <dd>브라우저에 출력하는 언어(화면 UI)</dd>
+       <dt>JSP/Servlet</dt>
+       <dd>Java + HTML</dd>
+       <dt>라이브러리 사용</dt>
+       <dd>오라클 연동 : MyBatis</dd>
+       <dt>전체 통합</dt>
+       <dd>SpringBoot</dd>
+       <dt>배포</dt>
+       <dd>AWS , CI/CD (GIT , Docker , Docker-Compose , 쿠바네티스 ,Jinkins)</dd>
+       <dt>부과적 취업</dt>
+       <dd>Pinia / Next(React) / TypeScript / NodeJS</dd>
+       <dt>신기술</dt>
+       <dd>LLM / RAG / MCP / Spring AI</dd>
+     </dl>
+</body>
+</html>

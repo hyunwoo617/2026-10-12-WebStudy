@@ -1,0 +1,280 @@
+package com.sist.dao;
+/* 
+ *             연동이 안됨 (HTML,CSS,JavaScript) => 브라우저 안에서만 작동
+ *                      외부 프로그램하고 연동이 안됨
+ *                      => 화면 UI
+ *                      => 브라우저는 HTML / XML 실행이 가능
+ *     ----------------------
+ *     |                     |
+ * 	 브라우저 ========== 자바 ========== 오라클
+ *        Servlet/JSP        JDBC    | SQL문장
+ *                    | 기본 문법 / 라이브러리
+ *                    
+ *                    파이썬 / C# / kotlin ...
+ *   자바 => JSP / Servlet / SpringBoot
+ *   파이썬 => 기본 문법 / Django / FastAPI => 기계연결
+ *   -------------------------------------------
+ *   데이터베이스 연동
+ *   1) JDBC => 자바로 데이터베이스 연동
+ *       |
+ *   2) DBCP
+ *       |
+ *   3) ORM (DBCP포함) => MyBatis (동적 쿼리)/ JPA (QueryDSL)
+ *     
+ *        요청 (오라클이 알 수 있는 언어로 전송) => SQL
+ *   자바  ====== 오라클
+ *        응답 (실행 결과 전송)
+ *        
+ *          요청 => 데이터 전송
+ *   브라우저 ===== 자바
+ *          응답 <= HTML
+ *          
+ *   
+ */
+import java.util.*;
+import java.sql.*;
+import java.util.*;
+import java.sql.*;
+import com.sist.vo.*;
+import com.sist.commons.*;
+public class FoodDAO {
+  private Connection conn;
+  private PreparedStatement ps;
+  private DBUtil db=new DBUtil();
+  private final int ROWSIZE=12;
+  private static FoodDAO dao;
+  
+  public static FoodDAO getInstance()
+  {
+	  if(dao==null)
+		  dao=new FoodDAO();
+	  return dao;
+  }
+  // 기능 
+  // 1. 목록  ==> 페이징 기법 
+  public List<FoodVO> foodListData(int page)
+  {
+	  List<FoodVO> list=new ArrayList<FoodVO>();
+	  // 1차 정리 Collection 클래스 정리 : ArrayList / HashSet / HashMap
+	  // 예외처리 => try~catch~finally / throws 
+	  try
+	  {
+		  // 1. 연결 
+		  conn=db.getConnection();
+		  // 2. SQL문장 생성 
+		  String sql="SELECT no,name,type,poster "
+				    +"FROM food "
+				    +"ORDER BY no ASC "
+				    +"OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+		            // MySQL : LIMIT ?,12 
+		            // 갯수 => OFFSET => 0번부터 
+		  // 3. 미리 오라클 전송 
+		  ps=conn.prepareStatement(sql);
+		  // 4. 실행전에 ?가 있는 경우에는 값을 채운다 
+		  int start=(page*ROWSIZE)-ROWSIZE;
+		  ps.setInt(1, start);
+		  ps.setInt(2, ROWSIZE);
+		  
+		  // 5. 실행 결과 => ResultSet 
+		  ResultSet rs=ps.executeQuery();
+		  // 6. rs의 위치 첫번째 줄로 이동 => next()
+		  while(rs.next())
+		  {
+			  FoodVO vo=new FoodVO();
+			  vo.setNo(rs.getInt(1)); // rs.getInt("no")
+			  vo.setName(rs.getString(2));
+			  vo.setType(rs.getString(3));
+			  vo.setPoster(rs.getString(4));
+			  
+			  list.add(vo);
+		  }
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace(); // 오류 확인 
+	  }
+	  finally
+	  {
+		  // try: 정상 수행 , catch : 오류 => 상관없이 무조건 수행 
+		  db.disConnection(conn, ps);
+	  }
+	  return list;
+  }
+  // 1-1 총페이지 
+  public int foodTotalPage()
+  {
+	  int total=0;
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="SELECT CEIL(COUNT(*)/"+ROWSIZE+") FROM food";
+		  ps=conn.prepareStatement(sql);
+		  ResultSet rs=ps.executeQuery();
+		  rs.next();
+		  total=rs.getInt(1);
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  return total;
+  }
+  // 1-1 인기순위 Top10 => rownum 확인 
+  /*
+   *    rownum => 처음 ~ 몇개 
+   *    가상 컬럼 => row의 번호를 부여 => 오라클 자체 
+   *    => 테이블은 row마다 번호가 부여 
+   *    => 인라인뷰를 이용해서 변경 
+   */
+  public List<FoodVO> foodTop10()
+  {
+	  List<FoodVO> list=new ArrayList<FoodVO>();
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="SELECT no,poster,name,hit "
+				    +"FROM (SELECT no,poster,name,hit "
+				    +"FROM food ORDER BY hit DESC) "
+				    +"WHERE rownum<=10";
+		  ps=conn.prepareStatement(sql);
+		  ResultSet rs=ps.executeQuery();
+		  while(rs.next())
+		  {
+			  FoodVO vo=new FoodVO();
+			  vo.setNo(rs.getInt(1));
+			  vo.setPoster(rs.getString(2));
+			  vo.setName(rs.getString(3));
+			  vo.setHit(rs.getInt(4));
+			  list.add(vo);
+		  }
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  return list;
+  }
+  // 2. 상세보기 ==> WHERE 
+  public FoodVO foodDetailData(int no)
+  {
+	  FoodVO vo=new FoodVO();
+	  // 1. 조회수 증가 
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="UPDATE food SET "
+				    +"hit=hit+1 "
+				    +"WHERE no=?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1, no);
+		  ps.executeUpdate();
+		  
+		  sql="SELECT no,name,poster,type,phone,address,"
+			 +"score,theme,time,price,content,parking "
+			 +"FROM food "
+			 +"WHERE no=?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1,no);
+		  ResultSet rs=ps.executeQuery();
+		  rs.next();
+		  vo.setNo(rs.getInt(1));
+		  vo.setName(rs.getString(2));
+		  vo.setPoster(rs.getString(3));
+		  vo.setType(rs.getString(4));
+		  vo.setPhone(rs.getString(5));
+		  vo.setAddress(rs.getString(6));
+		  vo.setScore(rs.getDouble(7));
+		  vo.setTheme(rs.getString(8));
+		  vo.setTime(rs.getString(9));
+		  vo.setPrice(rs.getString(10));
+		  vo.setContent(rs.getString(11));
+		  vo.setParking(rs.getString(12));
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  // 2. 실제 출력 데이터 
+	  return vo;
+  }
+  // 3. 검색 
+  public List<FoodVO> foodFindData(int page,String category,String fd)
+  {
+	  List<FoodVO> list=new ArrayList<FoodVO>();
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="SELECT no,poster,name,address,type,score "
+				    +"FROM food "
+				    +"WHERE "+category+" LIKE '%'||?||'%' "
+				    +"OFFSET ? ROWS FETCH NEXT 20 ROWS ONLY";
+		  // ? => setString(1,"type") => 'type'	 
+		  ps=conn.prepareStatement(sql);
+		  // ?에 값을 채운다 
+		  ps.setString(1, fd);
+		  ps.setInt(2, (page-1)*20);
+		  
+		  // 결과값 읽기 
+		  ResultSet rs=ps.executeQuery();
+		  while(rs.next())
+		  {
+			  FoodVO vo=new FoodVO();
+			  vo.setNo(rs.getInt(1));
+			  vo.setPoster(rs.getString(2));
+			  vo.setName(rs.getString(3));
+			  vo.setAddress(rs.getString(4));
+			  vo.setType(rs.getString(5));
+			  vo.setScore(rs.getDouble(6));
+			  list.add(vo);
+		  }
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  return list;
+  }
+  // 3-1 총페이지
+  public int foodFindTotalPage(String category,String fd)
+  {
+	  int total=0;
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="SELECT CEIL(COUNT(*)/20) "
+				    +"FROM food "
+				    +"WHERE "+category+" LIKE '%'||?||'%'";
+		  ps=conn.prepareStatement(sql);
+		  ps.setString(1, fd);
+		  ResultSet rs=ps.executeQuery();
+		  rs.next();
+		  total=rs.getInt(1);
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  return total;
+  }
+  // 4. 예약 ==> DML 사용 여부 => 회원가입 / 로그인 
+}

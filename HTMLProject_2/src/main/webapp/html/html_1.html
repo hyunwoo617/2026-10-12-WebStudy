@@ -1,0 +1,75 @@
+<!-- 
+	목록
+	<ul> : 순서가 없는 목록 => 메뉴
+	       <ul>
+	         <li>데이터</li> : 여러개 사용이 가능
+	       </ul>
+	<ol> : 순서가 있는 목록 => 온라인 시험
+	       <ol>
+	         <li>데이터</li>
+	       </ol>
+	<dl> : 상세보기 출력 => 데이터 목록 출력
+	       <dl>
+	         <dt>제목</dt>
+	         <dd>상세내용</dd>
+	       </dl>
+	<table> : 가장 많이 사용되는 태그
+	          <table>
+	            <tr>
+	              한줄 => 데이터가 몇개인지
+	                    -------------
+	                    <td>데이터 출력</td>
+	                    <td>데이터 출력</td>
+	                    ...
+	            </tr>
+	          </table>
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+  <h3>과일 목록</h3>
+  <ul>
+    <li>배</li>
+    <li>사과</li>
+    <li>바나나</li>
+    <li>수박</li>
+    <li>딸기</li>
+  </ul>
+  <h3>웹 개발 기술</h3>
+  <ul>
+    <li>자바 : 데이터 관리</li>
+    <li>오라클 : 영구적 데이터 저장(공유 데이터)</li>
+    <li>HTML,CSS : 화면 UI(브라우저)</li>
+    <li>JavaScript : 브라우저에서 사용자 요청처리</li>
+    <li>JSP : 자바+HTML+오라클</li>
+  </ul>
+  <h3>교육과정(중첩목록)</h3>
+  <ul>
+    <li>백엔드
+      <ul>
+        <li>자바</li>
+        <li>오라클</li>
+        <li>SpringBoot:MyBatis,JPA,SpringAI</li>
+      </ul>
+    </li>
+    <li>프론트엔드
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript:Jquery,Vue3,React</li>
+      </ul>
+    </li>
+  </ul>
+  <h3>메뉴 / 이미지 출력</h3>
+  <ul>
+    <li style="display: inline;">홈</li>
+    <li style="display: inline;">회원가입</li>
+    <li style="display: inline;">커뮤니티</li>
+    <li style="display: inline;">마이페이지</li>
+  </ul>
+</body>
+</html>

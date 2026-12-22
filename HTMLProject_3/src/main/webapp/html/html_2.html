@@ -1,0 +1,65 @@
+<!-- 
+	<img> , <figure> <figcaption>
+	<fieldset> <legend>
+	*** 모든 태그는 style , id , class는 가지고 있다
+	                    -----------
+	                      태그 구분자
+	                      id는 중복이 없는 구분자
+	                      class는 중복이 가능하다
+	                      
+	                      <img id="a"> =====> #a
+	                      <img class="b"> ===> .b
+	                      
+	                      select("div.aaa")
+	1. img 이미지 출력
+	   = scr : 경로 지정 => 원격 / 폴더
+	   = alt : 풍선 도움말
+	   = width
+	   = height
+	   = title : alt 대신 사용
+	   
+	2. figure / figcation => 이미지 + 설명 그룹
+	
+	많이 사용되는 태그
+	<h1> , <h3> , <br> , <p> , <pre> , <hr>
+	<sup> , <b> , <strong> , <del>
+	
+	<a> , <img> , <iframe>
+	
+	<ul> <dl> <table>
+	
+	<figure> <figcation>
+	
+	<input> <textarea> <select> <button>
+	<div> <span>
+	-------------------------- 변경사항이 없다
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+  <figure>
+	<img src="https://recipe1.ezmember.co.kr/cache/recipe/2017/07/28/860484b80033e84a3584a366ae903a0d1_m.jpg"
+     alt="레시피"
+	>
+	<figcaption>
+	 엄마의 레시피, 소고기 미역국 끓이는 법
+	</figcaption>
+  </figure>
+  <h3>이미지가 2개인 경우</h3>
+  <figure> <!-- 목록 : 상품 설명 -->
+    <img src="https://recipe1.ezmember.co.kr/cache/recipe/2017/07/28/860484b80033e84a3584a366ae903a0d1_m.jpg"
+     width="200"
+    >
+    <img src="https://recipe1.ezmember.co.kr/cache/recipe/2017/07/28/860484b80033e84a3584a366ae903a0d1_m.jpg"
+     width="200"
+    >
+    <figcaption>
+     엄마의 레시피, 소고기 미역국 끓이는 법
+    </figcaption>
+  </figure>
+</body>
+</html>

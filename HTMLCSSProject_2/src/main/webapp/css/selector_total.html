@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+/* 전체 기본 디자인 */
+* {
+  box-sizing: border-box;
+}
+/* 시계 방향 */
+body {
+  font-family: "맑은 고딕" , 고딕체 , 궁서체;
+  margin: 0; /* top right bottom left 0 0 0 0*/
+  padding: 30px;
+  background: #f4f6fa;
+  /* 
+    색상 : 16진법 => #f4f6fa
+          reg  => rgb(255,255,255)
+          시스템에 지정된 색상 => red , black
+          rgba => 투명도 ==> 0.0 ~ 1.0
+  */
+  color: #263247;
+  line-height: 1.6; /* 자간 */
+}
+.container{
+  max-width: 1100px;
+  margin: auto; /* 가운데 정렬 */
+}
+h1 {
+  color: #172554;
+}
+h2 {
+  border-bottom: 2px solid #dbeafe;
+  padding-bottom: 10px;
+  margin-top: 35px; 
+}
+.section{
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 15px; /* 15 20 (15 20)*/
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+.desc {
+  color: #64748b;
+  font-size: 14px;
+}
+.tag-title {
+  color: #2563eb;
+}
+.unique {
+  background: #dbeafe;
+  padding: 10px;
+  border-left: 5px solid #2563eb;
+}
+.subject {
+  display: inline-block;
+  padding: 8px 15px;
+  margin: 4px;
+  border-radius: 7px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+/* 최우선 순위 CSS */
+.important {
+  background: #fee2e2;
+  color: #dc2626;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+  <!-- 
+    div: JPanel   ==> 세로 : block
+    span : JPanel ==> 가로 : inline
+  -->
+  <div class="container">
+    <h1>CSS 선택자 총정리</h1>
+    <p class="desc">CSS 선택자는 사용도 많이 있다 (크롤링,JavaScript,CSS)</p>
+    <!-- 기본 선택자 -->
+    <div class="section">
+      <h2>1.기본 선택자</h2>
+      <p class="desc">전체 / 태그 / ID / CLASS</p>
+      <h3 class="tag-title">태그 선택자 : h3</h3>
+      <div class="unique">ID 선택자:#ID명</div>
+      <div class="unique">CLASS 선택자: .CLASS명</div>
+      <p class="subject">Java</p>
+      <p class="subject">Oracle</p>
+      <p class="subject important">Spring AI</p>
+      <p>실무에서는 주로 태그의 구분자 , 공통 디자인 class , 식별자 id 사용</p>
+    </div>
+    
+    <div class="section">
+      <h2>2. 속성 선택자 input,a,img</h2>
+        <div class="unique">equals: 태그[속성=값]</div>
+        <div class="unique">startsWith:태그[속성^=값]</div>
+        <div class="unique">endsWith:태그[속성$=값]</div>
+        <div class="unique">contains:태그[속성*=값]</div>
+    </div>
+    <div class="section">
+      <h2>3. 구조 선택자 : 목록 태그(table,ul,dl,img,div)</h2>
+        <div class="unique">nth-child: 태그:nth-child(n) n=1 : 태그 무관</div>
+        <!-- 
+          <div></div>
+          <span></span>
+          <a>
+          <img>
+         -->
+        <div class="unique">nth-child:태그명:nth-child(2n+1) n=0</div>
+        <div class="unique">first-child:첫번째 요소</div>
+        <div class="unique">last-child:마지막 요소</div>
+    </div>
+    <div class="section">
+      <h2>4. 반응 선택자 (메뉴,선택지,)</h2>
+        <div class="unique">:hover:태그명:hover => mouseover</div>
+    </div>
+    <div class="section">
+      <h2>5. 상태 선택자</h2>
+        <div class="unique">:checked:태그명:checked => input(radio,checkbox)</div>
+    </div>
+    <div class="section">
+      <h2>6. 문자 선택자</h2>
+        <div class="unique">::after :태그명:after => 태그뒤에 문자열 자동 출력 : new</div>
+        <div class="unique">::before:태그명:before => 태그앞에 문자열 자동 출력 : 할인가</div>
+    </div>
+    <div class="section">
+      <h2>7. 부정 선택자</h2>
+        <div class="unique">:not():태그명:not(제외할 태그)</div>
+    </div>
+  </div>
+</body>
+</html>
