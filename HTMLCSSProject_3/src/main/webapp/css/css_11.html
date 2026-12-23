@@ -1,0 +1,159 @@
+<!-- 
+	글자 속성 : 글자 꾸미기 , 글꼴 / 색상 / 크기 / 굵기 / 스타일 ...
+	위치 속성 : 배치 = 좌표 (절대 좌표 , 상대 좌표 , 고정 좌표)
+	유동 속성 : z-index(레이어) , float , overflow
+	레이아웃 : 페이지별로
+	반응형  : @media
+	----------------------------------------------------
+	글자 속성
+	***font-family : 글꼴 고딕체 , "맑은 고딕"
+	***font-size : 크기 => 14px , 16px , 2em , rem
+	                                      ---- root : HTML
+	                                | 배수 => 16*2 => 32px
+	                         ------ default
+	* {
+	  font-size:12px
+	}
+	***font-weight : 굵기 => bold , normal , italic
+	                    -----
+	***color : 색상 => red .. #333 , rgb()
+	***text-align : left , center , right => 정렬
+	***text-decoration : underline , overline..
+	   text-indent : 들여쓰기 => 20px
+	   letter-spacing : 글자 간격
+	   word-spacing : 단어 간격
+	***line-height : 자간
+	***white-space : 줄바꿈
+	***text-overflow : 글자가 넘치는 경우 처리
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Serif+KR:wght@20">
+  <style type="text/css">
+    /* google 폰트 : */
+    .a {
+  	  font-family: "Noto Sans KR", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: bold;
+      font-style: normal;
+    }
+    .b {
+       font-family: "Noto Sans KR", sans-serif;
+       font-optical-sizing: auto;
+   	   font-weight: bold;
+       font-style: normal;
+    }
+    .c {
+      font-size: 15px;
+    }
+    .d {
+      font-size: 30px;
+    }
+    .parent {
+      font-size: 20px;
+    }
+    .child {
+      font-size: 2em;
+    }
+    .grandchild {
+      font-size: 2em;
+    }
+    html {
+      font-size: 16px;
+    }
+    .p {
+      font-size: 30px;
+    }
+    .ch {
+      font-size: 2rem; /* rem: root의 픽셀수(여기서는 html, 즉 16px인데 2rem이니까 32px) */ 
+    }
+    .e {
+      font-weight: normal;
+    }
+    .f {
+      font-weight: bold;
+    }
+    .m {
+      color: red;
+    }
+    .n {
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <!-- 
+  		px = 절대적인 크기 (고정 단위)
+  		
+  		.parent {
+  		  font-size:30px;
+  		}
+  		.child {
+  		  font-size:20px;   부모 30px 자손 20px => 영향을 받지 않는다 
+  		}
+  		
+  		em = 부모요소의 글자 크기 기준
+  		.parent {
+  		  font-size:30px;
+  		}
+  		.child {
+  		  font-size:2em; ==> 30*2 => 60px
+  		}
+  		
+  		0.5em : 기본 (16px) => 8px
+  		1em   : 16px
+  		1.5em : 24px
+  		2em   : 32px
+  		3em   : 48px
+    -------------------------------------------------
+    rem
+        0.5rem => 16*0.5 => 8px
+        1rem 16*1 => 16px
+        1.5rem => 16*1.5 = 24
+        2rem => 16*2 = 32
+   -->
+  <h1>font-family : 글꼴</h1>
+  <p class="a">글자 속성과 관련된 내용</p>
+  <p class="b">글자 속성과 관련된 내용</p>
+  <h1>font-size : 크기 (HTML의 글자 크기 : 16px)</h1>
+  <p class="c">작은 글자 15px</p>
+  <p class="d">큰 글자 30px</p>
+  <h1>크기 계산</h1>
+  <!-- 
+      parent
+        |
+      child
+        |
+     grandchild
+   -->
+  <div class="parent">
+    부모
+    <div class="child">
+      자식
+      <div class="grandchild">
+        손자
+      </div>
+    </div>
+  </div>
+  
+  <hr>
+  <div class="p">
+    부모
+    <div class="ch">
+      자식
+    </div>
+  </div>
+  <hr>
+  <p class="e">일반 글자</p>
+  <p class="f">굵은 글자</p>  
+  <hr>
+  <p class="m">red 글자</p>
+  <p class="n">blue 글자</p>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!-- 
+	가시속성
+	----- 화면을 보이게 하거나 숨기는 속성
+	속성
+	visibility / display / opacity (투명 모드) => 0.0 ~ 1.0
+	---------------------------------------
+	                       | 투명해서 안보인다(공간 유지)
+	             | 숨김(공간 제거)
+	| 숨김(공간유지)
+	
+	댓글 => 수정 / 삭제 / 댓글
+	                  --- 로그인 
+	       --------- 본인인 경우에만 보인다
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+/* 한개의 파일에서만 적용 : 내부 CSS */
+.box {
+  width: 150px;
+  height: 80px;
+  background: skyblue;
+  margin: 10px; /* 약식 margin: 10px 10px 10px 10px */
+  /* top right bottom left */
+  text-align: center; /* 글자 정렬 */
+  line-height: 80px; /* 자간 */
+  display: inline-block;
+}
+.hidden {
+  /* visibility: hidden; */
+  visibility: visible;
+}
+.none {
+  /*display: none;*/ /* 공간 제거 */
+  display:''
+}
+.opacity {
+  /* opacity: 0 */
+  opacity: 1;
+}
+/*
+	visibility : 보이는지만 제어
+	display : 요소의 배치공간 제어
+	opacity : 투명도 조절 (0~1)
+*/
+</style>
+</head>
+<body>
+  <h2>CSS 가시속성 : visibility / display / opacity</h2>
+  <div class="box">BOX 1</div>
+  <div class="box hidden">BOX 2</div>
+  <div class="box">BOX 3</div>
+  <hr>
+  <div class="box">BOX 4</div>
+  <div class="box none">BOX 5</div>
+  <div class="box">BOX 6</div>
+  <hr>
+  <div class="box">BOX 7</div>
+  <div class="box opacity">BOX 8</div>
+  <div class="box">BOX 9</div>
+</body>
+</html>

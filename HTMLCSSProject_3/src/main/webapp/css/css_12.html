@@ -1,0 +1,120 @@
+<!-- 
+	텍스트 => 정렬 / 들여쓰기 / 줄바꿈 / underline / overline
+	
+	정렬 : 가로 = text-align / 세로 = vertical-align
+	--------   ----------         --------------
+	                               top : 위쪽
+	                               bottom : 아래쪽
+	                               middle : 가운데
+	           left : 왼쪽 정렬 => 글자가 다른 경우
+	           center : 가운데 정렬
+	           right : 오른쪽 정렬
+	           justify : 양쪽 정렬 ==> 이미지 => 레이아웃 (화면 분할)
+	라인선 : text-decoration : none / underline / overline
+	white-space : 공백 / 줄바꿈
+	   normal : 자동 줄바꿈 / 연속 공백 합침
+	   nowrap : 자동 줄바꿈 안함
+	   pre-wrap : 공백과 줄바꿈 유지 / 자동 줄바꿈
+	text-overflow : 글자수가 범위를 벗어난 경우
+	  clip : 잘라버린다
+	  ellipsis : ...
+ -->
+<!DOCTYPE html>  
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+    .line1 {
+      text-decoration: underline;
+    }
+    .line2 {
+      text-decoration: overline;
+    }
+    .center {
+      text-align: center;
+    }
+    .left {
+      text-align: left;
+    }
+    .right {
+      text-align: right;
+    }
+    .top {
+      vertical-align: top;
+    }
+    .line3 {
+      text-align: right;
+    }
+    .line3 a {
+      color: black;
+      text-decoration: none;
+    }
+    .line3 a:hover {
+      color: blue;
+      text-decoration: underline;
+    }
+    .top2 {
+      vertical-align: top;
+    }
+    .top2 pre {
+      white-space: pre-wrap;	
+    }
+    .aa {
+      width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+      border: 1px solid blue;
+    }
+    .bb {
+      width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+      border: 1px solid blue;
+    }
+  </style>
+</head>
+<body>
+  <h1> 글자 정렬 (text-align,vertical-align)</h1>
+  <table border=1 bordercolor=black width=800>
+    <tr>
+      <th>번호</th>
+      <th>제목</th>
+      <th>이름</th>
+      <th>작성일</th>
+      <th>조회수</th>
+    </tr>
+    <tr>
+      <td class="center">1</td>
+      <td class="left line1">CSS font 속성</td>
+      <td class="center line2">CSS 수정이 가능</td>
+      <td class="center">홍길동</td>
+      <td class="right">2</td>
+    </tr>
+    <tr>
+      <td colspan="5" class="top" height=200>
+        속성 : 박스 속성 , 배경 속성 , 글자 속성 , 위치 속성 , 가시 속성
+              유동 속성 , 위치 속성
+      </td>
+    </tr>
+    <tr>
+      <td colspan="5" class="line3">
+        <a href="#">답변</a>
+        <a href="#">수정</a>
+        <a href="#">삭제</a>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="5" class="top2" height="200">
+        <pre>
+정부가 이미 세종시 이전이 확정된 12곳을 제외한 340곳을 검토한 결과, 절반가량을 이전 대상으로 선정한 겁니다.
+        </pre>
+    </tr>
+  </table>
+  <h1>text-overflow</h1>
+  <p class="aa">정부가 이미 세종시 이전이 확정된 12곳을 제외한 340곳을 검토한 결과</p>
+  <p class="bb">정부가 이미 세종시 이전이 확정된 12곳을 제외한 340곳을 검토한 결과</p>
+</body>
+</html>

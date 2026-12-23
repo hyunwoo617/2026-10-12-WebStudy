@@ -1,0 +1,36 @@
+<!-- 
+	배경 고정
+	background-attachment : fixed , scroll
+	                                | 기본값 , 요소와 함께 스크롤
+	                        | 화면 기준으로 배경 고정
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+body {
+  height: 1000px;
+}
+.box1 {
+  width: 300px;
+  height: 200px;
+  background-image: url("https://picsum.photos/id/1015/600/400");
+  background-attachment: scroll;
+}
+.box2 {
+  width: 300px;
+  height: 200px;
+  background-image: url("https://picsum.photos/id/1015/600/400");
+  background-attachment: fixed;
+}
+</style>
+</head>
+<body>
+  <h1>background-attachment 속성</h1>
+  <div class="box1">SCROLL</div>
+  <br>	
+  <div class="box2">FIXED</div>
+</body>
+</html>

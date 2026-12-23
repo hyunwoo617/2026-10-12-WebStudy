@@ -1,0 +1,46 @@
+<!--  
+	background-position : center / left / right / bottom / top
+	=> 위치를 지정하는 속성 (이미지에 대한 위치)
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+.box1 {
+  width: 300px;
+  height: 150px;
+  background-image: url("https://picsum.photos/id/1015/600/300");
+  background-repeat: no-repeat;
+  background-color: lightgrey;
+  background-position: left-top;
+}
+.box2 {
+  width: 300px;
+  height: 150px;
+  background-image: url("https://picsum.photos/id/1015/600/300");
+  background-repeat: no-repeat;
+  background-color: lightgrey;
+  background-position: center;
+}
+/* 사용빈도가 많다 */
+.box3 {
+  width: 300px;
+  height: 150px;
+  background-image: url("https://picsum.photos/id/1015/600/300");
+  background-repeat: no-repeat;
+  background-color: lightgrey;
+  background-size: 100% 100%;
+}
+</style>
+</head>
+<body>
+  <h1>background-position 속성</h1>
+  <div class="box1"></div>
+  <br>
+  <div class="box2"></div>
+  <br>
+  <div class="box3"></div>
+</body>
+</html>

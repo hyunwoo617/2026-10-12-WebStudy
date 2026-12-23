@@ -1,0 +1,224 @@
+<!--
+  margin / padding / border : 박스 속성
+
+  = 시멘틱 태그 (의미가 있는 태그) : 레이아웃
+    <header>  : 검색기 / 로그
+    <nav>     : 메뉴
+    <aside>   : 부가적 정보 = 로그인 / 공지사항 / 인기 검색기
+    <section> : 실제 화면 출력
+    <footer>  : 개인정보 방침 / 회사 일부 정보
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+    /* ===== 공통 ===== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      font-family: "맑은 고딕";
+      color: #222;
+      background-color: #f1f4f9;
+    }
+
+    h1 {
+      text-align: center;
+      color: #173d78;
+    }
+
+    h2 {
+      padding-bottom: 10px;
+      color: #174b91;
+      border-bottom: 2px solid #174b91;
+    }
+
+    h3 {
+      color: #333;
+    }
+
+    /* ===== 본문 ===== */
+    section {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 25px;
+      background-color: white;
+      border-radius: 12px;
+    }
+
+    .description {
+      line-height: 1.8;
+      color: #555;
+    }
+
+    /* ===== 예제 박스 ===== */
+    .example {
+      margin: 15px;
+      padding: 20px;
+      background: #f5f7fb;
+      border-radius: 8px;
+    }
+
+    .box {
+      font-weight: bold;
+      text-align: center;
+      color: #173d78;
+      background: #cce5ff;
+    }
+
+    /* ===== margin 예제 ===== */
+    .margin-all {
+      margin: 30px;
+    }
+
+    .margin-top {
+      margin-top: 30px;
+    }
+
+    .margin-right {
+      margin-right: 30px;
+    }
+
+    .margin-bottom {
+      margin-bottom: 30px;
+    }
+
+    .margin-left {
+      margin-left: 30px;
+    }
+
+    .margin-direction {
+      margin: 10px 20px 30px 40px; /* 상 우 하 좌 */
+    }
+    .margin-center {
+      width: 300px;
+      margin: 20px auto;
+    }
+    .border-basic {
+      border: 3px solid #2878c8;
+    }
+    .border-solid {
+      border: 3px solid red;
+    }
+    .border-dashed {
+      border: 3px dashed green;
+    }
+    .border-dotted {
+      border: 3px dotted blue;
+    }
+    .border-color {
+      border: 5px solid red;
+    }
+    .border-radius {
+      border: 3px solid #2878c8;
+      border-radius: 20px;
+    }
+    .border-circle {
+      width: 140px;
+      height: 140px;
+      border: 3px solid #2878c8;
+      border-radius: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>박스 속성</h1>
+  <p style="text-align:center">
+    margin / padding / border 전체 정리
+  </p>
+
+  <section><!-- 본문 내용 -->
+    <h2>1. margin-바깥쪽 여백</h2>
+    <p class="description">
+      margin은 HTML요소의 외부 여백이다
+      다른 요소와의 거리를 조절할 때 주로 사용
+    </p>
+
+    <h3>1) margin: 30px</h3>
+    <div class="example">
+      <div class="box margin-all">
+        margin:30px <!-- margin:30px 30px 30px 30px 약식 -->
+      </div>
+    </div>
+    <p>요소의 top , right , bottom , left 에 모두 30px 여백을 준다</p>
+
+    <h3>2) margin-top / margin-right / margin-bottom / margin-left</h3>
+    <div class="example">
+      <div class="box margin-top">margin-top:30px</div>
+      <div class="box margin-right">margin-right:30px</div>
+      <div class="box margin-bottom">margin-bottom:30px</div>
+      <div class="box margin-left">margin-left:30px</div>
+    </div>
+
+    <h3>3) margin 방향별 지정</h3>
+    <div class="example">
+      <div class="box margin-direction">
+        방향별 margin
+      </div>
+    </div>
+    <p>
+      위 10px , 오른쪽 20px , 아래 30px , 왼쪽 40px;
+    </p>
+    <h3> 4) margin:auto : 가운데 정렬</h3>
+    <div class="example">
+      <div class="box margin-center">
+        가운데 정렬
+      </div>
+    </div>
+    <p>
+      width가 지정된 블록요소에 margin:0 auto를 적용하면
+      가로 방향으로 가운데 정렬이 가능하다
+    </p>
+  </section>
+  <section>
+    <h2>2. padding - 내부 여백</h2>
+    <p class="description">
+      padding은 요소의 내용과 테두리 사이의 여백
+      내용과 테두리 사이의 공간을 넓힐 경우에 사용한다
+      <br>margin과 동일
+      <br>글자나 이미지 정렬 : text-align / line-height
+    </p>
+  </section>
+  <section>
+    <h2>3. border - 테두리</h2>
+    <p class="descripton">
+      border는 요소의 테두리 지정
+      테두리에는 두께(border-width) , 종류(border-style) , 
+      색상 (border-color) , 모서리 (border-radius) 모양을 설정
+    </p>
+    <h3> 1) 기본 설정</h3>
+    <div class="example">
+      <div class="box border-basic">
+        border:3px solid blue
+      </div>
+    </div>
+    <h3> 2) border 종류</h3>
+    <div class="example">
+      <div class="box border-solid">일반 라인선</div>
+      <div class="box border-dotted">점선</div>
+      <div class="box border-dashed">다시선</div>
+    </div>
+    <h3> 3) 테두리 두께 / 색상</h3>
+    <div class="example">
+      <div class="box border-width">
+        border-width:10px
+      </div>
+      <br>
+      <div class="box border-color">
+        border-color:red
+      </div>
+    </div>
+    <h3> 4) 타원형 </h3>
+    <div class="example">
+      <div class="box border-radius">타원형</div>
+      <div class="box border-circle">원형</div>
+    </div>
+  </section>
+</body>
+</html>

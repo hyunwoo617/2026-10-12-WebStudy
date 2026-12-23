@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+.menu {
+  /* display: none; */
+  background: lightblue;
+  padding : 20px;
+}
+.menu a {
+  display: inline-block;
+  padding : 10px;
+  background: navy;
+  color: white;
+  text-decoration: none;
+  margin: 5px;
+}
+</style>
+<script type="text/javascript">
+function showMenu() {
+	document.getElementById("menu").style.display='block';
+}
+function hideMenu() {
+	document.getElementById("menu").style.display='none';
+}
+</script>
+</head>
+<body>
+  <button onclick="showMenu()">메뉴 열기</button>
+  <button onclick="hideMenu()">메뉴 닫기</button>
+  <div id="menu" class="menu">
+    <a href="#">HOME</a>
+    <a href="#">공지사항</a>
+    <a href="#">게시판</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!-- 
+	 배경 속성
+	 => 요소의 배경색 , 배경 이미지 , 이미지 크기 , 위치 지정 , 반복 여부 설정
+	 => 웹사이트의 배경 , 메뉴 , 카드 , 버튼 , 배너
+	 => 속성
+	    background-color : 배경색
+	           배경색 => red, lightblue ...
+	           #ffffff
+	           rgb(255,255,255) : 채도
+	    background-image : 배경이미지 => 위에 글자를 설정이 가능
+	           url(경로명)
+	    background-repeat : 이미지 반복
+	           repeat , no-repeat
+	    background-size : 이미지 축소 / 확대 cover / contain
+	                      width , height 지정
+	    background-position : 이미지 위치 지정
+	                          center / top / left
+	    background-attachment : 배경 고정 여부
+	                            scroll / fixed
+	    background-origin
+	    background-clip
+	    background : 전체 통합
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+.box1 {
+  width: 200px;
+  height: 80px;
+  background-color: skyblue;
+  line-height: 80px;
+}
+.box2 {
+  width: 200px;
+  height: 80px;
+  background-color: #ffcc99;
+  line-height: 80px;
+}
+.box3 {
+  width: 200px;
+  height: 80px;
+  background-color: rgb(255,0,0);
+  line-height: 80px;
+}
+</style>
+</head>
+<body>
+  <h1>background-color : 배경색 지정</h1>
+  <div class="box1">하늘색 배경</div>
+  <br>
+  <div class="box2">살구색 배경</div>
+  <br>
+  <div class="box3">빨간색 배경</div>
+</body>
+</html>

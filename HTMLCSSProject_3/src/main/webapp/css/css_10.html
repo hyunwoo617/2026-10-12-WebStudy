@@ -1,0 +1,45 @@
+<!-- 
+	background-clip : 배경 표시 범위
+	   border-box : 테두리 영역까지 표시
+	   padding-box : 패딩 영역까지 표시
+	   content-box : 내용 영역에만 표시
+	   text : 글자 모양안에 배경 표시
+	   
+	background-image / background-color / 
+	background-size / background-repeat / background-attachment
+	------------------------------------- | fixed
+	                  | no-repeat
+	          | cover , 100% 100%
+	
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>'
+<style type="text/css">
+.box1 {
+  width: 250px;
+  height: 120px;
+  padding: 20px;
+  border: 10px dashed red;
+  background-color: skyblue;
+  background-clip: border-box
+}
+.box2 {
+  width: 250px;
+  height: 120px;
+  padding: 20px;
+  border: 15px dashed red;
+  background-color: blue;
+  background-clip: content-box;
+}
+</style>
+</head>
+<body>
+  <h1>background-clip</h1>
+  <div class="box1">Border-Box</div>
+  <br>
+  <div class="box2">Content-Box</div>
+</body>
+</html>
