@@ -1,0 +1,158 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+
+* {
+	box-sizing: border-box; /* 원래 사이즈 유지 */
+}
+
+body {
+	background: #f8f9fa;
+	font-family: "맑은 고딕", sans-serif;
+	margin: 0px; /* 0 0 0 0 */
+	padding: 20px; /* 20 20 20 20 */
+}
+
+.container {
+	width: 1200px;
+	margin: 20px auto;
+}
+
+.card {
+	background: white;
+	border: 1px solid #ddd;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.card-header {
+	padding: 15px;
+	font-weight: bold;
+	font-size: 18px;
+	text-align: center;
+}
+
+.card-body {
+	padding: 15px;
+}
+
+.top {
+	overflow: hidden;
+	margin-bottom: 20px;
+}
+
+.food {
+	width: 32%;
+	height: 620px;
+	margin-right: 2%;
+	float: left;
+}
+
+.days {
+	width: 36%;
+	height: 620px;
+	margin-right: 2%;
+	float: left;
+}
+
+.info {
+	width: 28%;
+	height: 620px;
+}
+
+.red {
+	background: red;
+}
+
+.blue {
+	background: blue;
+}
+
+.green {
+	background: green;
+}
+
+.yellow {
+	background: yellow;
+}
+
+.primary {
+	background: magenta
+}
+
+.bottom {
+	clear: both;
+}
+
+.times {
+	width: 65%;
+	height: 200px;
+	margin-right: 2%;
+	float: left;
+}
+
+.inwons {
+	width: 33%;
+	height: 200px;
+}
+
+</style>
+</head>
+<body>
+	<div class="container">
+		<div class="top">
+			<!-- 음식점 목록 -->
+			<div class="card food">
+				<div class="card-header red">
+					맛집 정보
+				</div>
+				<div class="card-body" id="food_list">
+					<!-- overflow: auto -->
+				</div>
+			</div>
+			<!-- 예약일 목록 -->
+			<div class="card days">
+				<div class="card-header blue">
+					예약일 정보
+				</div>
+				<div class="card-body" id="food_rdays">
+					<!-- JSP: 달력 제작 -->
+				</div>
+			</div>
+			<!-- 예약 정보 -->
+			<div class="card info">
+				<div class="card-header green">
+					예약 정비
+				</div>
+				<div class="card-body" id="food_reserve">
+				
+				</div>
+			</div>
+		</div>
+		<!-- 아래 영역 -->
+		<div class="bottom">
+			<!-- 시간 정보 -->
+			<div class="card times">
+				<div class="card-header yellow">
+					시간 정보
+				</div>
+				<div class="card-body" id="food_times">
+					<!-- 난수 발생 -->
+				</div>
+			</div>
+			<!-- 인원 정보 -->
+			<div class="card inwons">
+				<div class="card-header primary">
+					인원 정보
+				</div>
+				<div class="card-body" id="food_inwons">
+					<!-- 2 ~ 10 단체 -->
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

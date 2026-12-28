@@ -1,0 +1,64 @@
+<!-- 
+	유동 속성
+	------
+	float : left | right
+			clear:both
+	overflow : auto | scroll | hidden
+			 overflow-y / overflow-x
+	z-index : 숫자 => 숫자가 높을 수록 우선순위가 높다
+			  default : auto => HTML 코딩 순서
+			  팝업 / 상담창 / 등록
+			
+	=> top / bottom / left / right
+		static은 적용 안된다. 
+	absolut : 절대 좌표 => 기준점 (부모)
+	relative : 원래 자신의 위치
+	fixed : 고정 좌표 => 브라우저 기본점
+	sticky : 스크롤시 고정
+	---------------------------------- 위치 속성
+	relative + absolute
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+
+.box {
+	width: 100px;
+	height: 100px;
+	text-align: center;
+	line-height: 100px;
+	position: absolute;
+}
+
+.box:nth-child(1) {
+	top:10px;
+	left:10px;
+	background: lightgreen;
+	z-index: 3;
+}
+
+.box:nth-child(2) {
+	top:10px;
+	left:10px;
+	background: lightblue;
+	z-index: 2;
+}
+
+.box:nth-child(3) {
+	top:10px;
+	left:10px;
+	background: lightyellow;
+	z-index: 1;
+}
+
+</style>
+</head>
+<body>
+	<div class="box">A</div>
+	<div class="box">B</div>
+	<div class="box">C</div>
+</body>
+</html>

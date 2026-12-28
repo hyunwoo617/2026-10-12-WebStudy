@@ -1,0 +1,118 @@
+<!-- 
+	overflow: 글자, 이미지가 지정된 영역을 벗어나는 경우
+	-------- 자른다 (hidden), 스크롤(scroll(항상)), auto(범위를 벗어난 경우)
+	
+	게시판 목록 : overflow-y:auto
+	팝업창 내부 : overflow-y:auto
+	이미지 영역 : overflow:hidden
+	가로로 긴 표 : overflow-x:auto
+	채팅 메세지 : overflow-y:auto
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+
+.box {
+	width: 300px;
+	height: 120px;
+	border: 2px solid black;
+	background: lightblue;
+	overflow: scroll;
+}
+
+.box2 {
+	width: 300px;
+	height: 120px;
+	border: 2px solid black;
+	background: lightyellow;
+	overflow: auto;
+}
+
+.box3 {
+	width: 300px;
+	height: 120px;
+	border: 2px solid black;
+	background: lightyellow;
+	overflow: hidden;
+}
+
+.box4 {
+	width: 300px;
+	height: 120px;
+	border: 2px solid black;
+	background: lightyellow;
+	overflow-y: scroll;
+}
+
+</style>
+</head>
+<body>
+	<h1>overflow:scroll</h1>
+	<div class="box">
+		CSS overflow 
+		<br>
+		overflow:scroll
+		<br>
+		overflow:auto
+		<br>
+		overflow:hidden
+		<br>
+		overflow-y:scroll
+		<br>
+		overflow-x:scroll
+		<br>
+		주로 div에 사용
+	</div>
+	<h1>overflow:auto</h1>
+	<div class="box2">
+		CSS overflow 
+		<br>
+		overflow:scroll
+		<br>
+		overflow:auto
+		<br>
+		overflow:hidden
+		<br>
+		overflow-y:scroll
+		<br>
+		overflow-x:scroll
+		<br>
+		주로 div에 사용
+	</div>
+	<h1>overflow:hidden</h1>
+	<div class="box3">
+		CSS overflow 
+		<br>
+		overflow:scroll
+		<br>
+		overflow:auto
+		<br>
+		overflow:hidden
+		<br>
+		overflow-y:scroll
+		<br>
+		overflow-x:scroll
+		<br>
+		주로 div에 사용
+	</div>
+	<h1>overflow-y:scroll</h1>
+	<div class="box4">
+		CSS overflow 
+		<br>
+		overflow:scroll
+		<br>
+		overflow:auto
+		<br>
+		overflow:hidden
+		<br>
+		overflow-y:scroll
+		<br>
+		overflow-x:scroll
+		<br>
+		주로 div에 사용
+	</div>
+</body>
+</html>

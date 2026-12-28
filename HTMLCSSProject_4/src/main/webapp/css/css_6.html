@@ -1,0 +1,64 @@
+<!-- 
+	유동 속성 : 감춘다 / 보여준다 / 스크롤 (overflow)
+			  이미지 옆에 글자 붙이기, 버튼 붙이기 (float)
+			  원하는 이미지, 화면을 보고 싶은 경우 (z-index)
+	-------
+	1) float
+	   float:left
+	   float:right
+	   clear:both => float 해제 => 화면 분할
+	   뉴스 / 블로그
+	   프로필 페이지
+	   웹 메인 레이아웃
+	   상품 소개 페이지
+	2) overflow
+	   overflow:scroll => 스크롤을 미리 만든다
+	   overflow:auto => 화면이 커지면 자동으로 생긴다
+	   overflow:hidden => 감춘다 / 자른다
+	3) z-index : 화면이 여러개 동시에 풀력 => 가장 위에 올라오는 화면
+				 숫자가 높을 수록 먼저 보여준다 : CardLayout
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+
+.box {
+	width: 600px;
+	border: 2px solid black;
+	padding: 15px;
+}
+
+.image {
+	width: 150px;
+	height: 150px;
+	background: orange;
+	margin-right: 20px;
+	float: left;
+}
+
+.content {
+	background: lightyellow; 
+	padding: 10px;
+}
+
+</style>
+</head>
+<body>
+	<h1>이미지 + 글자</h1>
+	<div class="box">
+		<div class="image">
+			이미지 영역
+		</div>
+	<div class="content">
+		<h2>CSS Float이란?</h2>
+		<p>
+			Float은 태그를 왼쪽 또는 오른쪽으로 배치하는 CSS속성
+			이미지 주변으로 글자가 자동으로 배치되는 특징
+		</p>
+	</div>
+	</div>
+</body>
+</html>

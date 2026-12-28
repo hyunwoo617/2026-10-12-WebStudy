@@ -1,0 +1,155 @@
+<!-- 
+	선택자 : CSS 화면 디자인
+		   JavaScript : 이벤트 / 화면 변경
+		   크롤링
+	---- 태그를 선택
+		 태그명 / ID / CLASS / * => 기본
+		 속성 선택자 : 태그명[속성=값] => 태그명[속성*=값]
+		 반응 선택자 : :hover (mouseover)
+		 상태 선택자 : :checked => checkbox, radio
+		 구조 선택자 : :nth-child(n), :nth-child(n+1)
+		 			   n=1            n=0
+		 문자 선택자 : ::after, ::before
+		 부정 선택자 : :not(제외 태그)
+		 
+	속성
+		 박스 속성
+		 	margin (외부 여백) / padding (내부 여백) / border (테두리)
+		 	| margin-top       | padding-top       | border-width
+		 	  margin-right		 padding-right       border-style
+		 	  margin-bottom      padding-bottom		 border-color
+		 	  margin-left        padding-left
+		 	  => 크기 : px / em(배수) / rem(root)
+		 	  => 색상 : red, blue, #444(16진법), rgb(255, 255, 255)
+		 	  => 이미지 : url("")
+		 가시 속성 : 보여준다 / 숨긴다
+		 		   display / visibility / opacity
+		 		   -------                ------- 투명도
+		 		   | none    none
+		 		     inline  visible
+		 		     block
+		 		     inline-block : width / height
+		 배경 속성 : background-color
+		 	       background-image
+		 	       background-repeat
+		 	       background-size
+		 	       ---------------------- background
+		 	       => border / background => 순서가 없다
+		 	       => margin / padding / border-radius
+		 	          --------------------------------
+		 	              top / right / bottom / left
+		 	              => 약식
+		 	                 top = bottom
+		 	                 right = left
+		 	              margin : 10px
+		 	                       10 10 10 10
+		 	              margin : 10px 20px
+		 	                       10 20 10 20
+		 글자 속성 : color : 글자 색성
+		           font-size : 글자 크기 => HTML default 16px
+		           font-family : 글꼴
+		           font-weigth : bold
+		           font-align: 정렬 => left|center|right
+		           vertical-align => top|middle|bottom
+		           text-decoration: none|underline|overline
+		           line-height: 자간 => 줄 간격
+		           white-space: 자동 줄부꿈
+		           				nowrap / pre-wrap
+		           text-overflow : 글자가 범위를 벗어난 경우
+		           		=> clip / ellipsis (...)
+		  -----------------------------------------------------------------
+		  1. 위치 속성 : static / relative / absolute / fixed / sticky
+		  	 => 원하는 위치에 배치 / 다른 태그와 겹치거나 화면 특정 위치에 고정
+		  	 => 1. 태그의 기본 위치는 어디인지
+		  	 	2. 기준점
+		  	 	3. 다른 태그의 자리를 차지하는지
+		  	 	4. 태그와 겹칠 수 있는지
+		  	 	5. 스크롤하면 움직이는지
+		  	 => position: relative
+		  	 	------------------
+		  	 	static : 정적 위치 => HTML문서의 흐름에 따라 배치 => default
+		  	 		특징)
+		  	 			1. HTML 작성 순서로 배치
+		  	 			2. Block 요소는 위에서 아래로 배치
+		  	 			3. 다른 태그와 겹치지 않는다
+		  	 			4. 위치를 지정할 수 없다
+		  	 			   top / bottom / left / right 사잉이 안됨
+		  	 			   => margin으로 사용해서 이동
+		  	 			사용처 : 일반 문서, 제목, 기본 콘텐츠 배치
+		  	 	relative : 상대 위치 => 원래 위치 기준으로 이동
+		  	 		원래 위치가 기준
+		  	 		특징)
+		  	 			1. 원래 위치에서 이동
+		  	 			2. 이동하기전의 원래 공간은 그대로 유지
+		  	 			3. relative + absolute
+		  	 		   사용처 : 이미지위에 글자 표시
+		  	 		   		   카드 배치 위치 기준
+		  	 		   		   버튼 내부 아이콘
+		  	 	absolute : 절대 위치 => 기준에 따라 배치
+		  	 	                     ----- 브라우저 / 태그
+		  	 	   부모 기준 위치
+		  	 	   <div>
+		  	 	       <img>
+		  	 	   </div>
+		  	 	   특징)
+		  	 	   		1. 다른 태그와 겹칠 수 있다
+		  	 	   		2. 기준이 명확하지 않다
+		  	 	fixed : 고정 위치 : 브라우저 화면 기준
+		  	 		브라우저 화면 기준
+		  	 		메뉴 / 퀵메뉴
+		  	 	sticky : 스크롤 위치에 따라 고정
+		  	 		스크롤시에 고정
+		  2. 유동 속성 : float / z-index / overflow 
+		  -----------------------------------------------------------------
+		  레이아웃 : 화면 분할 => 사이트 제작
+		  	       일반 (width / height) => float
+		  	       FLEX / GRID
+		  반응형 웹 : @media
+		  -----------------------------------------------------------------
+		  JavaScript
+		  	=> 기본 문법 : 변수 / 연산자 / 제어문 / 함수
+		  	=> 이벤트 처리 방법 / 태그 제어
+		  	=> 라이브러리 => Jquery4
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+
+.box {
+	width: 100px;
+	height: 100px;
+	position: absolute;
+}
+
+.box:nth-child(1) {
+	background-color: red;
+	left: 10px;
+	top: 10px;
+	z-index: 3;
+}
+
+.box:nth-child(2) {
+	background-color: green;
+	left: 50px;
+	top: 50px;
+	z-index: 2;
+}
+
+.box:nth-child(3) {
+	background-color: blue;
+	left: 90px;
+	top: 90px;
+	z-index: 1;
+}
+
+</style>
+</head>
+<body>
+	<div class="box"></div>
+	<div class="box"></div>
+	<div class="box"></div>
+</body>
+</html>
