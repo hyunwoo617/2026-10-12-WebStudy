@@ -186,46 +186,6 @@ FROM food WHERE no=?;
 
 </details>
 
-<details>
-<summary><b>실습</b></summary>
-
-<br>
-
-| 한 일 |
-|---|
-| `HTMLProject_1`의 `html_1` ~ `html_13`으로 글자, 링크, 이미지, 동영상, 목록 태그를 실습했다 |
-| `HTMLProject_2`의 `html_1` ~ `html_5`로 목록과 테이블(`rowspan`, `colspan`)을 실습했다 |
-| `DBUtil`, `FoodDAO`, `FoodVO`를 만들어 맛집 목록, 상세보기, 검색, Top10 메소드를 작성했다 |
-| `food/list.jsp`, `food/detail.jsp`를 만들었다 |
-
-</details>
-
-<details>
-<summary><b>더 알아볼 것</b></summary>
-
-<br>
-
-- `<font>`, `<marquee>`는 HTML5에서 더 이상 권장하지 않는 태그다. 색과 크기는 CSS로 바꾼다.
-- `food/detail.jsp`의 `heigt: 350px`는 `height`의 오타라서 적용되지 않는다.
-- `foodFindData()`는 `category`를 SQL 문자열에 그대로 이어 붙인다. 사용자 입력을 그대로 넣으면 SQL 인젝션이 생길 수 있으므로 허용할 컬럼 이름만 받아야 한다.
-- `food/list.jsp`는 `?page=`를 받지만 화면에 페이지 이동 링크는 없다. `find.jsp`는 제목만 있고 내용이 비어 있다.
-- DB 계정과 카카오 앱 키가 소스에 그대로 들어 있다. 저장소를 공개할 때는 노출되므로 설정 파일로 분리하는 방법을 알아봐야 한다.
-
-</details>
-
-<details>
-<summary><b>오늘 정리</b></summary>
-
-<br>
-
-- HTML은 뼈대, CSS는 디자인, JavaScript는 동작이다.
-- block은 한 줄 전체, inline은 내용 크기만큼 차지한다.
-- 메뉴는 `ul`, 순서는 `ol`, 상세 설명은 `dl`, 데이터 목록은 `table`을 쓴다.
-- `rowspan`은 세로, `colspan`은 가로 합치기다.
-- JSP는 `request.getParameter()`로 값을 받고 `<%= %>`로 출력한다.
-
-</details>
-
 ---
 
 ## 2일차 | 2026.12.18 (금) | 입력 태그 / figure / 회원가입 폼 / jQuery 테이블 검색
@@ -341,44 +301,6 @@ $(function(){
 
 - 모든 행을 숨기고, 2번째 칸(이름)에 검색어가 있는 행만 다시 보여준다.
 - 표의 데이터는 `EmpDAO.empListData()`가 `<tr><td>` 형태로 출력하는 것과 같은 모양이다.
-
-</details>
-
-<details>
-<summary><b>실습</b></summary>
-
-<br>
-
-| 한 일 |
-|---|
-| `HTMLProject_3`의 `html_2` ~ `html_4`로 `figure`, 입력 태그, `fieldset`을 실습했다 |
-| `html_5`에 회원가입 화면을 만들었다 |
-| `html_1`에 jQuery 사원 이름 검색을 만들었다 |
-| `EmpDAO`를 만들어 `emp` 테이블을 `<tr><td>` 형태로 콘솔에 출력했다 |
-
-</details>
-
-<details>
-<summary><b>더 알아볼 것</b></summary>
-
-<br>
-
-- `html_5`의 입력창은 `sex` 라디오를 빼면 `name`이 없다. `name`이 없으면 서버에서 `request.getParameter()`로 받을 수 없다.
-- `EmpDAO.empListData()`는 행을 닫을 때 `</tr>`이 아니라 `<tr>`을 출력한다.
-- `<img>`의 `alt`는 "풍선 도움말"이라고 적었는데, 도움말은 `title`이고 `alt`는 대체 글자다.
-
-</details>
-
-<details>
-<summary><b>오늘 정리</b></summary>
-
-<br>
-
-- `id`는 하나, `class`는 여러 태그에 쓴다.
-- 이미지와 설명은 `figure` + `figcaption`으로 묶는다.
-- radio는 `name`이 같아야 하나만 선택된다.
-- 서버로 보낼 입력값에는 `name`이 필요하다.
-- jQuery는 `$('선택자')`로 태그를 찾아 `hide()`, `show()` 한다.
 
 </details>
 
@@ -510,43 +432,6 @@ li:not(:nth-child(odd)) { color: red; }                /* 제외 */
 
 </details>
 
-<details>
-<summary><b>실습</b></summary>
-
-<br>
-
-| 한 일 |
-|---|
-| `css_1`에 HTML 태그와 문서 구조를 다시 정리했다 |
-| `HTMLCSSProject_1`의 `css_2` ~ `css_13`으로 선택자를 종류별로 실습했다 |
-| `MusicDAO`로 `genie_music` 테이블을 `<tr><td>` 형태로 출력했다 |
-
-</details>
-
-<details>
-<summary><b>더 알아볼 것</b></summary>
-
-<br>
-
-- `css_7`의 `botton:disabled`는 `button:disabled`의 오타라서 비활성화 스타일이 적용되지 않는다.
-- `css_10`의 `font-weight: blod`는 `bold`의 오타다.
-- `:first-child`는 "첫 번째 자식이면서 그 태그일 때"만 고른다. `:first-of-type`과 결과가 달라지는 경우를 직접 비교해 볼 것.
-- 링크 선택자는 `link → visited → hover → active` 순서로 써야 모두 적용된다.
-
-</details>
-
-<details>
-<summary><b>오늘 정리</b></summary>
-
-<br>
-
-- 기본 선택자는 `*`, 태그, `#id`, `.class`다.
-- 속성 선택자는 `=`, `*=`, `^=`, `$=`다.
-- 공백은 후손, `>`는 자손, `+`는 인접 형제, `~`는 일반 형제다.
-- `:hover`, `:checked`, `:nth-child()`, `::before`, `::after`를 많이 쓴다.
-
-</details>
-
 ---
 
 ## 4일차 | 2026.12.22 (화) | CSS 박스 속성 / JSP 게시판
@@ -652,47 +537,6 @@ OFFSET ? ROWS FETCH NEXT 10 ROWS ONLY
 ```
 
 화면의 번호는 DB의 `no`가 아니라 `count--`로 출력해서 글을 지워도 번호가 이어진다.
-
-</details>
-
-<details>
-<summary><b>실습</b></summary>
-
-<br>
-
-| 한 일 |
-|---|
-| `css_1` ~ `css_7`로 `margin`, `padding`, `border`를 실습했다 |
-| `selector.html`, `selector_total.html`에 선택자를 총정리했다 |
-| `BoardDAO`, `BoardVO`를 만들고 `insert.jsp`, `insert_ok.jsp`, `list.jsp`를 작성했다 |
-
-</details>
-
-<details>
-<summary><b>더 알아볼 것</b></summary>
-
-<br>
-
-- `list.jsp`가 `dao.boardListData(1)`을 호출해서 어떤 페이지를 눌러도 1페이지 글이 나온다. `boardListData(curpage)`여야 한다.
-- `»` 링크는 `endPage < totalpage`일 때만 다음 페이지로 간다. 전체가 5페이지 이하면 눌러도 넘어가지 않는다. `curpage < totalpage`로 비교해야 한다.
-- 블록 페이징(`[1][2][3]...`) 코드는 `<%-- --%>` 주석 처리되어 있다.
-- 제목 링크가 `detail.jsp`를 가리키는데 `?no=`가 없고 `detail.jsp` 파일도 아직 없다.
-- `insert_ok.jsp`에 `request.setCharacterEncoding("UTF-8")`이 없다. 한글이 깨지는지는 서버 설정에 따라 다를 수 있다.
-- `css_1`에 `padding: 0px auto`를 가운데 정렬이라고 적었는데 `padding`에는 `auto`를 쓸 수 없다. 가운데 정렬은 `margin`이다.
-- `css_7` 정리의 `태그[속성&=값]`은 `$=`가 맞다.
-
-</details>
-
-<details>
-<summary><b>오늘 정리</b></summary>
-
-<br>
-
-- 여백은 위, 오른쪽, 아래, 왼쪽(시계 방향) 순서로 쓴다.
-- 가운데 정렬은 `margin: 0 auto`다.
-- `box-sizing: border-box`는 padding과 border를 너비에 포함한다.
-- 게시판은 form → request → VO → DAO → 오라클 순서로 저장한다.
-- 페이징은 `OFFSET (page-1)*10 ROWS FETCH NEXT 10 ROWS ONLY`다.
 
 </details>
 
@@ -802,43 +646,6 @@ pre { white-space: pre-wrap; }   /* 줄바꿈을 유지하면서 자동 줄바�
 
 </details>
 
-<details>
-<summary><b>실습</b></summary>
-
-<br>
-
-| 한 일 |
-|---|
-| `HTMLCSSProject_3`의 `css_1` ~ `css_3`으로 가시 속성과 메뉴 열기/닫기를 실습했다 |
-| `css_4` ~ `css_10`으로 배경 속성을 실습했다 |
-| `css_11` ~ `css_13`으로 글자 속성을 실습하고 정리했다 |
-| `mpb_total.html`에 박스 속성을 총정리했다 |
-
-</details>
-
-<details>
-<summary><b>더 알아볼 것</b></summary>
-
-<br>
-
-- `css_6`의 `background-position: left-top`은 잘못된 값이라 적용되지 않는다. 하이픈 없이 `left top`이다.
-- `css_2` 정리의 "inline은 글자수만큼"처럼 inline 태그에는 `width`, `height`가 적용되지 않는 것을 화면에서 비교해 볼 것.
-- `text-overflow`는 `white-space: nowrap`, `overflow: hidden`과 함께 써야 동작한다.
-
-</details>
-
-<details>
-<summary><b>오늘 정리</b></summary>
-
-<br>
-
-- `display: none`은 공간까지 없애고 `visibility: hidden`은 공간을 남긴다.
-- 옆으로 놓고 크기도 주려면 `inline-block`이다.
-- 배너는 `background-size: cover`를 쓴다.
-- 긴 글자는 `nowrap` + `hidden` + `ellipsis`로 자른다.
-
-</details>
-
 ---
 
 ## 6일차 | 2026.12.24 (목) | CSS 위치 속성 / 유동 속성 / 화면 분할
@@ -927,45 +734,6 @@ li      { float: left; width: 200px; }         /* 세로 목록을 가로로 */
 ```
 
 너비와 margin의 합이 100%를 넘으면 마지막 칸이 아래로 내려간다.
-
-</details>
-
-<details>
-<summary><b>실습</b></summary>
-
-<br>
-
-| 한 일 |
-|---|
-| `css_1`에 선택자와 속성을 복습했다 |
-| `css_2` ~ `css_5`, `real_1`, `real_2`로 `position`을 실습했다 |
-| `css_6` ~ `css_11`로 `float`, `overflow`, `z-index`를 실습했다 |
-| `position_total.html`, `float_total.html`에 총정리했다 |
-| `reserve.html`에 맛집 예약 화면 틀을 만들었다 |
-
-</details>
-
-<details>
-<summary><b>더 알아볼 것</b></summary>
-
-<br>
-
-- `position_total.html`의 `botton: 20px`는 `bottom`의 오타라서 absolute 상자가 아래에 붙지 않는다.
-- `css_7`의 `text-align: text`는 잘못된 값이라 적용되지 않는다.
-- `absolute`를 쓸 때 부모에 `position: relative`가 없으면 페이지 전체가 기준이 된다.
-- `reserve.html`의 각 영역은 아직 비어 있다. 목록, 달력, 예약 정보는 JSP로 채울 부분이다.
-
-</details>
-
-<details>
-<summary><b>오늘 정리</b></summary>
-
-<br>
-
-- 이미지 위 글자는 부모 `relative` + 자식 `absolute`다.
-- 화면 고정은 `fixed`, 스크롤 중 고정은 `sticky`다.
-- `float`를 쓴 다음에는 `clear: both`, 부모에는 `overflow: hidden`을 쓴다.
-- `z-index`는 숫자가 클수록 위다.
 
 </details>
 
@@ -1150,42 +918,3 @@ DB 처리(DAO)는 Model이 맡는다. Spring도 서블릿을 기반으로 만든
 
 </details>
 
-<details>
-<summary><b>실습</b></summary>
-
-<br>
-
-| 한 일 |
-|---|
-| `HTMLCSSProject_5`의 `css_1` ~ `css_5`로 float, position 화면 분할을 실습했다 |
-| `css_8` ~ `css_14`로 같은 화면을 flex와 grid로 만들었다 |
-| `css_6`, `css_7`, `css_15` ~ `css_18`로 반응형 웹을 실습했다 |
-| `JSPBasicProject_1`에서 사원 목록을 `basic_1.jsp`와 `EmpListServlet` 두 가지로 만들었다 |
-
-</details>
-
-<details>
-<summary><b>더 알아볼 것</b></summary>
-
-<br>
-
-- `css_2`의 `height: 2 00px`는 공백 때문에 적용되지 않는다.
-- `css_7`의 `aside { width: 30px; }`는 본문이 `70%`인 것을 보면 `30%`를 의도한 것으로 보인다.
-- `css_15`, `css_18`은 600px 이하에서 세로 배치로 바꿀 때 `section`의 `flex: 1`을 그대로 둔다. 이 상태에서는 `height: 300px`가 의도대로 적용되지 않을 수 있으므로 `flex: none`을 넣고 비교해 볼 것.
-- `EmpListServlet`은 `<thead>`를 두 번 출력한다.
-- `EmpVO`에 `comm` 필드가 있지만 SQL에서 조회하지 않는다.
-
-</details>
-
-<details>
-<summary><b>오늘 정리</b></summary>
-
-<br>
-
-- 메뉴, 좌우 분할은 flex, 카드 목록과 전체 화면은 grid가 편하다.
-- flex, grid는 부모에 적용한다.
-- 반응형은 viewport 설정과 `@media(max-width)`로 만든다.
-- JSP는 서블릿으로 바뀌어 실행되고 브라우저에는 HTML만 간다.
-- 화면은 JSP, 요청 처리는 서블릿, 데이터는 DAO가 맡는다.
-
-</details>
