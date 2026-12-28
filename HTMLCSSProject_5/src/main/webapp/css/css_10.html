@@ -1,0 +1,46 @@
+<!-- 
+	  display: grid
+	  grid-template-rows : 행의 높이 지정
+	  grid-template-columns : 옆의 너비 지정
+	  
+	  적용 display:flex ,               display:grid
+	  세로 flex-direction:column        grid-template-rows
+	  가로 flex-direction:row           grid-template-columns
+	      1차원 중심                      2차원 중심
+	  	
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+  .container {
+    width: 800px;
+    height: 600px;
+    border: 1px solid red;
+    
+    display: grid;
+    grid-template-rows: 200px 200px 200px;
+    grid-template-columns: 800px;
+  }
+  .top {
+    background: cyan;
+  }
+  .bottom {
+    background: yellow;
+  }
+  .middle {
+    background: pink;
+  }
+  </style>
+</head>
+<body>
+  <h1>Grid</h1>
+  <div class="container">
+    <div class="top"></div>
+    <div class="middle"></div>
+    <div class="bottom"></div>
+  </div>
+</body>
+</html>

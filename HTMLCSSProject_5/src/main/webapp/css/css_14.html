@@ -1,0 +1,65 @@
+<!-- 
+	  -----------------------------
+                   a
+      -----------------------------
+            |         c
+        b   |----------------------
+            |         d 
+      -----------------------------
+                   e
+      -----------------------------
+      Grid 배치
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+  .container {
+    width: 800px;
+    height: 640px;
+    border: 1px solid red;
+    
+    display: grid;
+    grid-template-columns: 200px 600px;
+    grid-template-rows: 100px 220px 220px 100px;
+    
+    grid-template-areas:
+      "a a"
+      "b c"
+      "b d"
+      "e e"
+  }
+  .a {
+    grid-area:a;
+    background: cyan;
+  }
+  .b {
+    grid-area:b;
+    background: yellow;
+  }
+  .c {
+    grid-area:c;
+    background: magenta;
+  }
+  .d {
+    grid-area:d;
+    background: blue;
+  }
+  .e {
+    grid-area:e;
+    background: green;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="a"></div>
+    <div class="b"></div>
+    <div class="c"></div>
+    <div class="d"></div>
+    <div class="e"></div>
+  </div>
+</body>
+</html>

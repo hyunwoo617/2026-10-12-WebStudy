@@ -1,0 +1,77 @@
+<!-- 
+	  ---------------------------
+	     header 800 X 100
+	  ---------------------------
+	        |
+	  aside |   section 600px
+	   200  |
+	        |
+	  ---------------------------
+	      footer 800 X 100
+	  ---------------------------
+	  
+	  display : flex => flex 적용
+	  flex-direction : column => 세로 배치
+	  .content => display:flex => 좌우 배치
+	  flex : 1 남은 공간 차지
+	  float, clear를 사용하지 않는다
+	  -----------------------------------
+	  
+	     float /   flex / grid
+ 좌우배치  배치가능     가능     가능   
+ 세로배치   제한적     가능     가능
+ 행과 열   어렵다     1차원    2차원
+ 정렬     제한적      편리     편리
+ 특징    콘텐츠 흐름  유연하다   격자배치 (이미지 목록)
+  -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+  .container {
+    width: 800px;
+    height: 640px;
+    border: 1px solid red;
+    
+    display: flex;
+    /* 세로 방향으로 배치 */
+    flex-direction: column;
+  }
+  header {
+    width: 100%;
+    height: 100px;
+    background: cyan;
+  }
+  .content {
+    display: flex;
+    flex: 1;
+    /* 남은 공간 차지 */
+  }
+  aside {
+    width: 200px;
+    background: yellow;
+  }
+  section {
+    flex: 1;
+    background: pink;
+  }
+  footer {
+    width: 100%;
+    height: 100px;
+    background: gray;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header></header>
+    <div class="content">
+      <aside></aside>
+      <section></section>
+    </div>
+    <footer></footer>
+  </div>
+</body>
+</html>

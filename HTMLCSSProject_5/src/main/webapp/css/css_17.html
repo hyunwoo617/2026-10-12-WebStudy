@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; 
+    /* 분수(fraction), 비율
+       남은 공간을 비율에 따라 나누는 단위 fr
+     */
+    gap: 10px;
+  }
+  .item {
+    background: yellow;
+    padding: 30px;
+    text-align: center;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="item">1fr</div>
+    <div class="item">2fr</div>
+    <div class="item">1fr</div>
+  </div>
+</body>
+</html>

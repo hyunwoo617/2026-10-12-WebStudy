@@ -1,0 +1,89 @@
+<!-- 
+      -----------------------------
+                   a
+      -----------------------------
+            |         c
+        b   |----------------------
+            |         d 
+      -----------------------------
+                   e
+      -----------------------------
+      
+      전체를 세로 배치
+      .container {
+        display: flex
+        flex-direction:column
+      }
+      b와 right를 가로배치
+      .content {
+        display:flex
+        flex-direction:row
+      }
+      c와 d를 세로 배치
+      .right {
+        display:flex
+        flex-direction:column
+      }
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+  .container {
+    width: 800px;
+    height: 640px;
+    border: 1px solid red;
+    margin: auto;  
+    
+    display: flex;
+    flex-direction: column;
+  }
+  .a {
+    width: 100%;
+    height: 100px;
+    background: cyan;
+  }
+  .content {
+    display: flex;
+    height: 440px;
+  }
+  .b {
+    width: 200px;
+    background: pink;
+  }
+  .right {
+    width: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+  .c {
+    height: 220px;
+    background: magenta;
+  }
+  .d {
+    height: 220px;
+    background: yellow;
+  }
+  .e {
+    width: 100%;
+    height: 100px;
+    background: blue;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="a"></div>
+    <div class="content">
+      <div class="b"></div>
+      <div class="right">
+        <div class="c"></div>
+        <div class="d"></div>
+      </div>
+    </div>
+    <div class="e"></div>
+  </div>
+</body>
+</html>

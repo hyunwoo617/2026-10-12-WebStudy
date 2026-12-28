@@ -1,0 +1,38 @@
+<!-- 
+		Grid를 이용한 가로 3단 분할
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+  <style type="text/css">
+  .container {
+    width: 900px;
+    height: 600px;
+    border: 1px solid red;
+    
+    display: grid;
+    /* grid-template-columns: 300px 300px 300px;
+    grid-template-rows:600px; */
+    grid-template-columns: repeat(3,1fr);
+  }
+  .left {
+    background: yellow;
+  }
+  .center {
+    background: cyan;
+  }
+  .right {
+    background: green;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left"></div>
+    <div class="center"></div>
+    <div class="right"></div>
+  </div>
+</body>
+</html>
