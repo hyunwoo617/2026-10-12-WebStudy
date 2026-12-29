@@ -10,7 +10,7 @@ public class EmpDAO {
 	   // 송수신 객체 
 	   private PreparedStatement ps;
 	   // URL 
-	   private final String URL="jdbc:oracle:thin:@localhost:1521:XE";
+	   private final String URL="jdbc:oracle:thin:@localhost:1521:XE";    
 	   // 메모리 한개 사용 => 메모리 절약 / 일관성 => 싱글턴 방식 
 	   private static EmpDAO dao;// 
 	   // 총페이지 / 페이지 나누기 / 조회 (LIKE)
